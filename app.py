@@ -26,8 +26,9 @@ root.option_add('*Background', bg)
 root.option_add('*Foreground', '#fafafa')
 root.minsize(570, 510)
 paths = []
-presets = {'Anime Review':(1,4), 'Game Review':(3,8), 'YouTube Shorts':(1,3),
+presets = {'Anime Review':(1,4), 'Game Review':(15,30), 'YouTube Shorts':(1,3),
            'General B-Roll':(3,10), 'Scene Detection Only':(0,0), 'Custom':(1,4)}
+continuous = tk.BooleanVar()
 low, high = tk.StringVar(value='1'), tk.StringVar(value='4')
 audio, dedup = tk.BooleanVar(), tk.BooleanVar()
 status = tk.StringVar(value='Ready  /  All processing stays on this computer')
@@ -47,6 +48,7 @@ def pick():
 
 def set_limits(event):
     a, b = presets[menu.get()]
+    continuous.set(menu.get() == 'Game Review')
     low.set(a)
     high.set(b)
 
@@ -76,13 +78,14 @@ def start():
     except OSError as error:
         return messagebox.showerror('Cannot create folder',str(error))
     options = paths.copy(), out, a, b, audio.get(), dedup.get()
+    timed = continuous.get()
     generate.config(state='disabled')
     reveal.config(state='normal', command=lambda: os.startfile(out))
     bar.start()
 
     def work():
         try:
-            count = process(*options, lambda msg: root.after(0,status.set,msg))
+            count = process(*options, lambda msg: root.after(0,status.set,msg), continuous=timed)
             root.after(0,finish,f'Finished  /  {count} clips exported',False)
         except Exception as error:
             root.after(0,finish,str(error),True)
@@ -112,7 +115,7 @@ menu.bind('<<ComboboxSelected>>',set_limits)
 for label, var in [('Min (s)',low),('Max (s)',high)]:
     tk.Label(row,text=label).pack(side='left',padx=9)
     tk.Entry(row,textvariable=var,width=6,bg=panel,insertbackground='white').pack(side='left')
-for label, var in [('Keep original audio',audio),('Skip near-duplicates',dedup)]:
+for label, var in [('Continuous footage (ignore scene changes)',continuous), ('Keep original audio',audio),('Skip near-duplicates',dedup)]:
     tk.Checkbutton(root,text=label,variable=var,selectcolor=panel,activebackground=bg,
                    activeforeground='white').pack(anchor='w')
 bar = ttk.Progressbar(root,mode='indeterminate')

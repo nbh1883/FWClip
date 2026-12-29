@@ -25,3 +25,9 @@ Use footage you have rights to use. Clip durations are editing preferences and d
 ## Development
 
 Use Python 3.12. Run `python -m pip install -r requirements.txt`, then `python -m unittest -v` and `python app.py`. The smoke test synthesizes footage locally and checks clip length, black removal, duplicate filtering, audio options and preview output.
+
+## Game Review
+
+Choose **Game Review** for 15–30 second clips. Continuous footage is enabled automatically. Cuts, flashes and loading screens stay inside the clip. Each source is split independently into the fewest evenly sized pieces that fit the maximum. For example, 65 seconds gives three clips of about 21.7 seconds. A source shorter than 15 seconds stays intact. Leave duplicate filtering off to keep all footage.
+
+Continuous mode also works with custom durations. The maximum controls splitting and the minimum is a target only. In scene mode the minimum is a hard filter. Selecting a new preset resets the continuous checkbox. Long captures still need a full scan but continuous mode keeps only two preview samples per second at typical frame rates.
