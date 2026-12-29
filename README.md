@@ -1,5 +1,7 @@
 # FWClip
 
+**New to FWClip? [Follow the editor walkthrough](WALKTHROUGH.md)** for setup, anime and game review settings, category folders and Premiere export.
+
 A local Windows shot cutter for Final Weapon editors. Turn batches of trailers into numbered H.264 MP4s, JPEG contact sheets and a source timing CSV. No uploads or account needed to edit.
 
 ## Get the Windows app
