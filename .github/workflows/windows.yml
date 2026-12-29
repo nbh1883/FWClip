@@ -15,6 +15,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt pyinstaller
       - run: python -m unittest -v
+      - run: python check_ui.py
       - run: python -m PyInstaller --clean --onefile --windowed --name FWClip --collect-all tkinterdnd2 --collect-all imageio_ffmpeg app.py
       - shell: pwsh
         run: |
